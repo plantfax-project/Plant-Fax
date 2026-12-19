@@ -143,6 +143,19 @@
     .summary, .plant-analysis, .plant-guide { margin: 0 0 10px; }
     .plant-analysis { color: var(--muted); }
     .plant-guide { color: var(--ink); }
+    .plant-detail {
+      border-left: 3px solid var(--green-100);
+      margin: 10px 0;
+      padding: 4px 0 4px 12px;
+    }
+    .plant-detail h3 {
+      margin: 0 0 3px;
+      color: var(--green-700);
+      font-size: .82rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .plant-detail p { margin: 0; }
 
     .plant-diagram {
       display: flex;
@@ -683,9 +696,18 @@
               <span class="badge">${plant.category}</span>
             </div>
             <p class="scientific">${plant.scientific}</p>
-            <p class="summary">${plant.summary}</p>
-            <p class="plant-analysis">${plant.analysis}</p>
-            <p class="plant-guide">${plant.guide}</p>
+            <div class="plant-detail">
+              <h3>Overview</h3>
+              <p class="summary">${plant.summary}</p>
+            </div>
+            <div class="plant-detail">
+              <h3>Plant Analysis</h3>
+              <p class="plant-analysis">${plant.analysis}</p>
+            </div>
+            <div class="plant-detail">
+              <h3>Growing Guide</h3>
+              <p class="plant-guide">${plant.guide}</p>
+            </div>
             ${renderPlantDiagram(plant)}
             <div class="facts">
               <div class="fact"><strong>Light</strong>${plant.light}</div>
