@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plant Fax — Plant Survival, Facts &amp; Quiz</title>
+  <style>
+    :root {
+      --green-dark: #1b4332;
+      --green-main: #2d6a4f;
+      --green-light: #d8f3dc;
+      --accent: #f4a261;
+      --bg: #f6faf7;
+      --card: #ffffff;
+      --text: #1f2933;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 40px; }
+    header {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-main));
+      color: white;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    }
+    header h1 { font-size: 2rem; letter-spacing: 0.5px; }
+    header p { opacity: 0.92; font-size: 0.95rem; margin-top: 4px; }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px;
+      background: #e9f5ee;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav button {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      background: white;
+      color: var(--green-dark);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    nav button.active { background: var(--green-main); color: white; }
+    .container { max-width: 820px; margin: 20px auto; padding: 0 16px; }
+    .hidden { display: none; }
+    .search-box {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #b7e4c7;
+      border-radius: 12px;
+      font-size: 1rem;
+      margin-bottom: 18px;
+      outline: none;
+    }
+    .plant-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border-left: 6px solid var(--green-main);
+    }
+    .plant-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .plant-header h2 { color: var(--green-dark); font-size: 1.4rem; }
+    .badge {
+      background: var(--green-light);
+      color: var(--green-dark);
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .paragraph-box {
+      background: #f9fbf9;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+      border: 1px solid #e2ece5;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+    @media (max-width: 620px) { .grid-2 { grid-template-columns: 1fr; } }
+    .points-box, .diagram-box {
+      background: #f4faf6;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid #d8f3dc;
+    }
+    .points-box h3, .diagram-box h3 { font-size: 1rem; color: var(--green-main); margin-bottom: 8px; }
+    .points-box ul { padding-left: 18px; }
+    .points-box li { margin-bottom: 6px; font-size: 0.94rem; }
+    .diagram-box svg { width: 100%; height: 155px; display: block; }
+    .quiz-card {
+      background: white;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+    }
+    .diff-buttons { display: flex; gap: 10px; margin: 14px 0 20px; flex-wrap: wrap; }
+    .diff-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--green-main);
+      background: white;
+      color: var(--green-dark);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .diff-btn.selected { background: var(--green-main); color: white; }
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin: 8px 0;
+      border: 2px solid #d8f3dc;
+      border-radius: 10px;
+      background: #f9fcf9;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+    .option-btn:hover { background: var(--green-light); }
+    .option-btn.correct { background: #b7e4c7; border-color: #2d6a4f; font-weight: bold; }
+    .option-btn.wrong { background: #ffccd5; border-color: #c9184a; }
+    .next-btn {
+      margin-top: 14px;
+      padding: 10px 20px;
+      background: var(--accent);
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #1f2933;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌿 Plant Fax</h1>
+  <p>Plant Survival, Visual Diagrams, Facts &amp; Multi-Level Quizzes</p>
+</header>
+
+<nav>
+  <button id="tab-learn" class="active" onclick="switchTab('learn')">📖 Learn Plants</button>
+  <button id="tab-quiz" onclick="switchTab('quiz')">🧠 Take Quiz</button>
+</nav>
+
+<div class="container">
+  <section id="learn-section">
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search plants (e.g., Tulsi, Cactus, Aloe Vera, Money Plant)..." oninput="renderPlants()" />
+    <div id="plantList"></div>
+  </section>
+
+  <section id="quiz-section" class="hidden">
+    <div class="quiz-card">
+      <h2>🎯 Plant Survival &amp; Facts Quiz</h2>
+      <p>Choose your difficulty level:</p>
+      <div class="diff-buttons">
+        <button class="diff-btn selected" onclick="startQuiz('easy', this)">🌱 Easy</button>
+        <button class="diff-btn" onclick="startQuiz('medium', this)">🌿 Medium</button>
+        <button class="diff-btn" onclick="startQuiz('hard', this)">🌳 Hard</button>
+      </div>
+      <div id="quiz-area"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const plants = [
+    {
+      name: "Tulsi (Holy Basil)",
+      tag: "Medicinal & Outdoor",
+      paragraph: "Tulsi is an aromatic medicinal herb native to India that thrives in warm sunlight and well-drained soil. It purifies the surrounding air and supports immunity through its natural essential oils.",
+      points: [
+        "Survival Need: 4 to 6 hours of direct morning sunlight daily.",
+        "Watering Rule: Water only when the top 1 inch of soil feels dry (ideal moisture: 40% to 60%).",
+        "Key Fact: Releases oxygen and eugenol, which naturally repels mosquitoes.",
+        "Main Learning: Overwatering causes root rot—always use pots with drainage holes."
+      ],
+      diagram: '<svg viewBox="0 0 240 140"><rect x="85" y="100" width="70" height="32" rx="4" fill="#b08968"/><line x1="120" y1="100" x2="120" y2="30" stroke="#2d6a4f" stroke-width="4"/><ellipse cx="98" cy="55" rx="20" ry="9" transform="rotate(-25 98 55)" fill="#52b788"/><ellipse cx="142" cy="55" rx="20" ry="9" transform="rotate(25 142 55)" fill="#52b788"/><ellipse cx="100" cy="80" rx="18" ry="8" transform="rotate(-20 100 80)" fill="#40916c"/><ellipse cx="140" cy="80" rx="18" ry="8" transform="rotate(20 140 80)" fill="#40916c"/><circle cx="35" cy="25" r="14" fill="#ffb703"/><text x="12" y="52" font-size="10" fill="#1b4332">Sun (4-6 hrs)</text><text x="155" y="120" font-size="10" fill="#1b4332">Drained Soil</text></svg>'
+    },
+    {
+      name: "Aloe Vera",
+      tag: "Desert Succulent",
+      paragraph: "Aloe Vera is a hardy succulent that stores water inside its thick, gel-filled leaves to survive hot, dry climates. Because it holds its own water reserve, it needs far less watering than leafy garden plants.",
+      points: [
+        "Survival Need: Bright indirect sunlight and sandy, fast-draining soil.",
+        "Watering Rule: Deeply water once every 2 to 3 weeks; let soil dry completely (ideal moisture: 15% to 30%).",
+        "Key Fact: Leaf gel is 99% water and soothes minor skin burns.",
+        "Main Learning: Thick fleshy leaves are a desert survival adaptation to prevent water loss."
+      ],
+      diagram: '<svg viewBox="0 0 240 140"><rect x="85" y="102" width="70" height="30" rx="4" fill="#bc6c25"/><path d="M120 102 Q105 55 85 35 Q110 65 120 102" fill="#52b788"/><path d="M120 102 Q120 45 120 22 Q128 55 120 102" fill="#2d6a4f"/><path d="M120 102 Q135 55 155 35 Q130 65 120 102" fill="#52b788"/><text x="148" y="45" font-size="10" fill="#1b4332">Water-Storing Gel</text><text x="15" y="120" font-size="10" fill="#1b4332">Dry Sandy Soil</text></svg>'
+    },
+    {
+      name: "Money Plant (Pothos)",
+      tag: "Indoor Climber",
+      paragraph: "Money Plant is one of the easiest indoor plants to grow because it adapts to low light and can survive in either soil or a jar of clean water. Its aerial roots help it climb supports and absorb humidity from the air.",
+      points: [
+        "Survival Need: Indirect room light—direct hot sun scorches its leaves.",
+        "Watering Rule: Water once a week in soil (ideal moisture: 45% to 65%) or refresh jar water weekly.",
+        "Key Fact: Removes common indoor air pollutants like formaldehyde.",
+        "Main Learning: Yellow leaves mean too much water; drooping leaves mean it is thirsty."
+      ],
+      diagram: '<svg viewBox="0 0 240 140"><rect x="90" y="95" width="60" height="35" rx="4" fill="#457b9d"/><path d="M120 95 Q110 65 130 45 Q145 30 125 18" fill="none" stroke="#2d6a4f" stroke-width="3"/><circle cx="105" cy="70" r="10" fill="#52b788"/><circle cx="142" cy="52" r="10" fill="#52b788"/><circle cx="115" cy="30" r="10" fill="#40916c"/><text x="12" y="45" font-size="10" fill="#1b4332">Indirect Light</text><text x="155" y="115" font-size="10" fill="#1b4332">Soil or Water</text></svg>'
+    },
+    {
+      name: "Desert Cactus",
+      tag: "Extreme Survival",
+      paragraph: "Cacti survive in deserts where rain falls only a few times a year. Instead of flat leaves that evaporate water quickly, cacti evolved sharp spines for shade and protection while carrying out photosynthesis in their green stems.",
+      points: [
+        "Survival Need: Full sunlight and gritty cactus soil that drains immediately.",
+        "Watering Rule: Water lightly once every 3 to 4 weeks (ideal moisture: 10% to 20%).",
+        "Key Fact: Spines reflect harsh sunlight and protect stored water from desert animals.",
+
