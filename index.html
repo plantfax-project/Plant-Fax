@@ -1,219 +1,722 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plant Fax — Plant Survival, Facts &amp; Quiz</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17452f">
+  <link rel="icon" href="data:,">
+  <title>Plant Fax - Plant Guide & Quiz</title>
   <style>
     :root {
-      --green-dark: #1b4332;
-      --green-main: #2d6a4f;
-      --green-light: #d8f3dc;
-      --accent: #f4a261;
-      --bg: #f6faf7;
-      --card: #ffffff;
-      --text: #1f2933;
+      --green-950: #123524;
+      --green-800: #17452f;
+      --green-700: #276749;
+      --green-600: #388c63;
+      --green-100: #ddf1e5;
+      --cream: #f7faf6;
+      --white: #ffffff;
+      --ink: #1e2b25;
+      --muted: #647168;
+      --orange: #e9a23b;
+      --red: #b94a48;
+      --shadow: 0 10px 30px rgba(27, 67, 50, 0.10);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 40px; }
-    header {
-      background: linear-gradient(135deg, var(--green-dark), var(--green-main));
-      color: white;
-      padding: 24px 16px;
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,.12) 0 4px, transparent 5px),
+        linear-gradient(135deg, var(--green-950), var(--green-700));
+      background-size: 26px 26px, auto;
+      color: var(--white);
       text-align: center;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+      padding: 42px 20px 54px;
     }
-    header h1 { font-size: 2rem; letter-spacing: 0.5px; }
-    header p { opacity: 0.92; font-size: 0.95rem; margin-top: 4px; }
+
+    .hero h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1; }
+    .hero p { margin: 14px 0 0; color: #dcecdf; font-size: 1.05rem; }
+
     nav {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px;
-      background: #e9f5ee;
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      width: min(920px, calc(100% - 32px));
+      height: 58px;
+      margin: -29px auto 24px;
+      padding: 7px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      z-index: 2;
     }
+
     nav button {
-      border: none;
-      padding: 10px 18px;
-      border-radius: 20px;
-      font-weight: 600;
-      cursor: pointer;
-      background: white;
-      color: var(--green-dark);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      border: 0;
+      border-radius: 11px;
+      background: transparent;
+      color: var(--green-800);
+      font-weight: 800;
     }
-    nav button.active { background: var(--green-main); color: white; }
-    .container { max-width: 820px; margin: 20px auto; padding: 0 16px; }
-    .hidden { display: none; }
-    .search-box {
-      width: 100%;
-      padding: 12px 16px;
-      border: 2px solid #b7e4c7;
-      border-radius: 12px;
-      font-size: 1rem;
+
+    nav button.active { background: var(--green-700); color: var(--white); }
+
+    main { width: min(920px, calc(100% - 32px)); margin: 0 auto 48px; }
+    .hidden { display: none !important; }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
       margin-bottom: 18px;
+    }
+
+    .search {
+      flex: 1;
+      width: 100%;
+      border: 2px solid #c9dfd2;
+      border-radius: 13px;
+      background: var(--white);
+      padding: 13px 16px;
       outline: none;
     }
+
+    .search:focus { border-color: var(--green-600); box-shadow: 0 0 0 4px rgba(56, 140, 99, .12); }
+
+    .filter {
+      border: 2px solid #c9dfd2;
+      border-radius: 13px;
+      background: var(--white);
+      color: var(--ink);
+      padding: 0 12px;
+    }
+
+    .result-count { color: var(--muted); margin: 0 0 12px; }
+
+    .plant-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
     .plant-card {
-      background: var(--card);
-      border-radius: 16px;
+      background: var(--white);
+      border: 1px solid #e5eee8;
+      border-radius: 18px;
       padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-      border-left: 6px solid var(--green-main);
+      box-shadow: 0 5px 18px rgba(27,67,50,.06);
     }
-    .plant-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .plant-header h2 { color: var(--green-dark); font-size: 1.4rem; }
+
+    .plant-title {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .plant-title h2 { margin: 0; color: var(--green-950); font-size: 1.25rem; }
+
     .badge {
-      background: var(--green-light);
-      color: var(--green-dark);
-      padding: 4px 12px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      flex-shrink: 0;
+      border-radius: 999px;
+      background: var(--green-100);
+      color: var(--green-800);
+      padding: 5px 9px;
+      font-size: .78rem;
+      font-weight: 800;
     }
-    .paragraph-box {
-      background: #f9fbf9;
-      padding: 12px 14px;
+
+    .scientific { color: var(--muted); font-style: italic; margin: -6px 0 12px; }
+    .summary { margin: 0 0 14px; }
+
+    .plant-diagram {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 145px;
+      margin: 0 0 14px;
+      border: 1px solid #e3eee6;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #f8fcf8, #edf6ef);
+      overflow: hidden;
+    }
+
+    .plant-diagram svg { display: block; width: min(100%, 300px); height: 145px; }
+    .plant-diagram figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 0 0 14px;
+    }
+
+    .fact {
+      min-height: 78px;
+      background: #f4f8f5;
       border-radius: 10px;
-      margin: 12px 0;
-      border: 1px solid #e2ece5;
+      padding: 10px;
+      font-size: .88rem;
     }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
-    @media (max-width: 620px) { .grid-2 { grid-template-columns: 1fr; } }
-    .points-box, .diagram-box {
-      background: #f4faf6;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid #d8f3dc;
+
+    .fact strong { display: block; color: var(--green-700); margin-bottom: 3px; }
+
+    .care-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: .9rem;
     }
-    .points-box h3, .diagram-box h3 { font-size: 1rem; color: var(--green-main); margin-bottom: 8px; }
-    .points-box ul { padding-left: 18px; }
-    .points-box li { margin-bottom: 6px; font-size: 0.94rem; }
-    .diagram-box svg { width: 100%; height: 155px; display: block; }
+
+    .care-list li { margin: 5px 0; }
+
     .quiz-card {
-      background: white;
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--white);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
     }
-    .diff-buttons { display: flex; gap: 10px; margin: 14px 0 20px; flex-wrap: wrap; }
-    .diff-btn {
-      padding: 8px 16px;
+
+    .quiz-card h2 { margin: 0 0 4px; color: var(--green-950); }
+    .quiz-card > p { margin: 0 0 16px; color: var(--muted); }
+
+    .difficulty {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .difficulty button {
+      border: 2px solid #bcd8c7;
       border-radius: 10px;
-      border: 2px solid var(--green-main);
-      background: white;
-      color: var(--green-dark);
-      font-weight: 700;
-      cursor: pointer;
+      background: var(--white);
+      color: var(--green-800);
+      padding: 9px;
+      font-weight: 800;
     }
-    .diff-btn.selected { background: var(--green-main); color: white; }
-    .option-btn {
-      display: block;
+
+    .difficulty button.selected { background: var(--green-700); border-color: var(--green-700); color: var(--white); }
+
+    .quiz-status {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: .88rem;
+      margin-bottom: 8px;
+    }
+
+    .question { margin: 0 0 14px; font-size: 1.15rem; }
+    .options { display: grid; gap: 9px; }
+
+    .option {
       width: 100%;
-      text-align: left;
+      border: 2px solid #dbe8df;
+      border-radius: 11px;
+      background: #fbfdfb;
+      color: var(--ink);
       padding: 12px 14px;
-      margin: 8px 0;
-      border: 2px solid #d8f3dc;
-      border-radius: 10px;
-      background: #f9fcf9;
-      font-size: 0.98rem;
-      cursor: pointer;
+      text-align: left;
     }
-    .option-btn:hover { background: var(--green-light); }
-    .option-btn.correct { background: #b7e4c7; border-color: #2d6a4f; font-weight: bold; }
-    .option-btn.wrong { background: #ffccd5; border-color: #c9184a; }
-    .next-btn {
-      margin-top: 14px;
-      padding: 10px 20px;
-      background: var(--accent);
-      border: none;
-      border-radius: 10px;
+
+    .option:hover:not(:disabled) { border-color: var(--green-600); background: #f2f8f4; }
+    .option.correct { border-color: var(--green-700); background: #d9efdf; }
+    .option.wrong { border-color: var(--red); background: #f9dfdc; }
+    .option:disabled { cursor: default; }
+
+    .feedback {
+      min-height: 24px;
+      margin: 12px 0 0;
       font-weight: 700;
-      cursor: pointer;
-      color: #1f2933;
+    }
+
+    .next-btn {
+      margin-top: 10px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--orange);
+      color: #263328;
+      padding: 10px 18px;
+      font-weight: 900;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 30px;
+    }
+
+    @media (max-width: 700px) {
+      .plant-grid { grid-template-columns: 1fr; }
+      .toolbar { flex-direction: column; }
+      .filter { min-height: 46px; }
+    }
+
+    @media (max-width: 430px) {
+      .hero { padding-top: 34px; }
+      main { width: min(920px, calc(100% - 20px)); }
+      nav { width: calc(100% - 20px); }
+      .difficulty { grid-template-columns: 1fr; }
+      .facts { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <header class="hero">
+    <h1>Plant Fax</h1>
+    <p>Learn plant care, identify adaptations, and test your knowledge.</p>
+  </header>
 
-<header>
-  <h1>🌿 Plant Fax</h1>
-  <p>Plant Survival, Visual Diagrams, Facts &amp; Multi-Level Quizzes</p>
-</header>
+  <nav aria-label="Main navigation">
+    <button id="learn-tab" class="active" type="button" onclick="switchTab('learn')">Plant Guide</button>
+    <button id="quiz-tab" type="button" onclick="switchTab('quiz')">Plant Quiz</button>
+  </nav>
 
-<nav>
-  <button id="tab-learn" class="active" onclick="switchTab('learn')">📖 Learn Plants</button>
-  <button id="tab-quiz" onclick="switchTab('quiz')">🧠 Take Quiz</button>
-</nav>
-
-<div class="container">
-  <section id="learn-section">
-    <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search plants (e.g., Tulsi, Cactus, Aloe Vera, Money Plant)..." oninput="renderPlants()" />
-    <div id="plantList"></div>
-  </section>
-
-  <section id="quiz-section" class="hidden">
-    <div class="quiz-card">
-      <h2>🎯 Plant Survival &amp; Facts Quiz</h2>
-      <p>Choose your difficulty level:</p>
-      <div class="diff-buttons">
-        <button class="diff-btn selected" onclick="startQuiz('easy', this)">🌱 Easy</button>
-        <button class="diff-btn" onclick="startQuiz('medium', this)">🌿 Medium</button>
-        <button class="diff-btn" onclick="startQuiz('hard', this)">🌳 Hard</button>
+  <main>
+    <section id="learn-section" aria-labelledby="learn-heading">
+      <h2 id="learn-heading" hidden>Plant Guide</h2>
+      <div class="toolbar">
+        <input id="search" class="search" type="search" placeholder="Search plants, facts, or care needs..." aria-label="Search plants">
+        <select id="category" class="filter" aria-label="Filter by category">
+          <option value="all">All categories</option>
+          <option value="Outdoor">Outdoor</option>
+          <option value="Indoor">Indoor</option>
+          <option value="Succulent">Succulent</option>
+          <option value="Flowering">Flowering</option>
+          <option value="Vegetable">Vegetable</option>
+          <option value="Herb">Herb</option>
+          <option value="Tree">Tree</option>
+          <option value="Aquatic">Aquatic</option>
+        </select>
       </div>
-      <div id="quiz-area"></div>
-    </div>
-  </section>
-</div>
+      <p id="result-count" class="result-count"></p>
+      <div id="plant-grid" class="plant-grid"></div>
+    </section>
 
-<script>
-  const plants = [
-    {
-      name: "Tulsi (Holy Basil)",
-      tag: "Medicinal & Outdoor",
-      paragraph: "Tulsi is an aromatic medicinal herb native to India that thrives in warm sunlight and well-drained soil. It purifies the surrounding air and supports immunity through its natural essential oils.",
-      points: [
-        "Survival Need: 4 to 6 hours of direct morning sunlight daily.",
-        "Watering Rule: Water only when the top 1 inch of soil feels dry (ideal moisture: 40% to 60%).",
-        "Key Fact: Releases oxygen and eugenol, which naturally repels mosquitoes.",
-        "Main Learning: Overwatering causes root rot—always use pots with drainage holes."
-      ],
-      diagram: '<svg viewBox="0 0 240 140"><rect x="85" y="100" width="70" height="32" rx="4" fill="#b08968"/><line x1="120" y1="100" x2="120" y2="30" stroke="#2d6a4f" stroke-width="4"/><ellipse cx="98" cy="55" rx="20" ry="9" transform="rotate(-25 98 55)" fill="#52b788"/><ellipse cx="142" cy="55" rx="20" ry="9" transform="rotate(25 142 55)" fill="#52b788"/><ellipse cx="100" cy="80" rx="18" ry="8" transform="rotate(-20 100 80)" fill="#40916c"/><ellipse cx="140" cy="80" rx="18" ry="8" transform="rotate(20 140 80)" fill="#40916c"/><circle cx="35" cy="25" r="14" fill="#ffb703"/><text x="12" y="52" font-size="10" fill="#1b4332">Sun (4-6 hrs)</text><text x="155" y="120" font-size="10" fill="#1b4332">Drained Soil</text></svg>'
-    },
-    {
-      name: "Aloe Vera",
-      tag: "Desert Succulent",
-      paragraph: "Aloe Vera is a hardy succulent that stores water inside its thick, gel-filled leaves to survive hot, dry climates. Because it holds its own water reserve, it needs far less watering than leafy garden plants.",
-      points: [
-        "Survival Need: Bright indirect sunlight and sandy, fast-draining soil.",
-        "Watering Rule: Deeply water once every 2 to 3 weeks; let soil dry completely (ideal moisture: 15% to 30%).",
-        "Key Fact: Leaf gel is 99% water and soothes minor skin burns.",
-        "Main Learning: Thick fleshy leaves are a desert survival adaptation to prevent water loss."
-      ],
-      diagram: '<svg viewBox="0 0 240 140"><rect x="85" y="102" width="70" height="30" rx="4" fill="#bc6c25"/><path d="M120 102 Q105 55 85 35 Q110 65 120 102" fill="#52b788"/><path d="M120 102 Q120 45 120 22 Q128 55 120 102" fill="#2d6a4f"/><path d="M120 102 Q135 55 155 35 Q130 65 120 102" fill="#52b788"/><text x="148" y="45" font-size="10" fill="#1b4332">Water-Storing Gel</text><text x="15" y="120" font-size="10" fill="#1b4332">Dry Sandy Soil</text></svg>'
-    },
-    {
-      name: "Money Plant (Pothos)",
-      tag: "Indoor Climber",
-      paragraph: "Money Plant is one of the easiest indoor plants to grow because it adapts to low light and can survive in either soil or a jar of clean water. Its aerial roots help it climb supports and absorb humidity from the air.",
-      points: [
-        "Survival Need: Indirect room light—direct hot sun scorches its leaves.",
-        "Watering Rule: Water once a week in soil (ideal moisture: 45% to 65%) or refresh jar water weekly.",
-        "Key Fact: Removes common indoor air pollutants like formaldehyde.",
-        "Main Learning: Yellow leaves mean too much water; drooping leaves mean it is thirsty."
-      ],
-      diagram: '<svg viewBox="0 0 240 140"><rect x="90" y="95" width="60" height="35" rx="4" fill="#457b9d"/><path d="M120 95 Q110 65 130 45 Q145 30 125 18" fill="none" stroke="#2d6a4f" stroke-width="3"/><circle cx="105" cy="70" r="10" fill="#52b788"/><circle cx="142" cy="52" r="10" fill="#52b788"/><circle cx="115" cy="30" r="10" fill="#40916c"/><text x="12" y="45" font-size="10" fill="#1b4332">Indirect Light</text><text x="155" y="115" font-size="10" fill="#1b4332">Soil or Water</text></svg>'
-    },
-    {
-      name: "Desert Cactus",
-      tag: "Extreme Survival",
-      paragraph: "Cacti survive in deserts where rain falls only a few times a year. Instead of flat leaves that evaporate water quickly, cacti evolved sharp spines for shade and protection while carrying out photosynthesis in their green stems.",
-      points: [
-        "Survival Need: Full sunlight and gritty cactus soil that drains immediately.",
-        "Watering Rule: Water lightly once every 3 to 4 weeks (ideal moisture: 10% to 20%).",
-        "Key Fact: Spines reflect harsh sunlight and protect stored water from desert animals.",
+    <section id="quiz-section" class="hidden" aria-labelledby="quiz-heading">
+      <div class="quiz-card">
+        <h2 id="quiz-heading">Plant Knowledge Quiz</h2>
+        <p>Select a difficulty, answer five questions, and earn your plant score.</p>
+        <div class="difficulty" aria-label="Quiz difficulty">
+          <button type="button" class="selected" onclick="startQuiz('easy', this)">Easy</button>
+          <button type="button" onclick="startQuiz('medium', this)">Medium</button>
+          <button type="button" onclick="startQuiz('hard', this)">Hard</button>
+        </div>
+        <div id="quiz-area"></div>
+      </div>
+    </section>
+  </main>
 
+  <script>
+    const plants = [
+      {
+        name: "Tulsi",
+        scientific: "Ocimum tenuiflorum",
+        category: "Outdoor",
+        illustration: "herb",
+        summary: "A fragrant medicinal herb traditionally grown in warm, sunny locations.",
+        light: "Full sun to partial shade",
+        water: "When the top 2-3 cm of soil is dry",
+        soil: "Well-drained, fertile loam",
+        climate: "Warm, frost-free weather",
+        care: ["Pinch young stems to encourage bushy growth.", "Remove flowers to extend leaf production.", "Use pots with drainage holes and avoid soggy soil."]
+      },
+      {
+        name: "Aloe Vera",
+        scientific: "Aloe barbadensis miller",
+        category: "Succulent",
+        illustration: "aloe",
+        summary: "A drought-tolerant succulent that stores water in thick, gel-filled leaves.",
+        light: "Bright indirect light",
+        water: "Every 2-3 weeks, or when soil is fully dry",
+        soil: "Sandy, fast-draining cactus mix",
+        climate: "Warm and dry",
+        care: ["Rotate the pot for even growth.", "Keep leaves dry to prevent fungal disease.", "Do not let the pot sit in water."]
+      },
+      {
+        name: "Money Plant",
+        scientific: "Epipremnum aureum",
+        category: "Indoor",
+        illustration: "vine",
+        summary: "A fast-growing tropical vine that adapts to soil or water culture.",
+        light: "Bright indirect light",
+        water: "Water when the top 2-5 cm of soil is dry",
+        soil: "Light, draining indoor-potting mix",
+        climate: "Warm, humid indoor conditions",
+        care: ["Protect from direct midday sun.", "Trim long stems to encourage fuller growth.", "Keep sap away from pets and mouths."]
+      },
+      {
+        name: "Desert Cactus",
+        scientific: "Family Cactaceae",
+        category: "Succulent",
+        illustration: "cactus",
+        summary: "A dry-land plant with water-storing stems and protective spines.",
+        light: "Six or more hours of direct sun",
+        water: "Deeply, then let soil dry completely",
+        soil: "Gritty cactus or succulent mix",
+        climate: "Hot, dry, with cool but frost-free nights",
+        care: ["Water less in winter.", "Handle with folded paper or thick gloves.", "Use a porous terracotta pot."]
+      },
+      {
+        name: "Snake Plant",
+        scientific: "Dracaena trifasciata",
+        category: "Indoor",
+        illustration: "snake",
+        summary: "A durable houseplant with upright leaves that tolerates low light and missed watering.",
+        light: "Low to bright indirect light",
+        water: "Every 2-4 weeks, depending on dryness",
+        soil: "Fast-draining succulent mix",
+        climate: "Average room temperatures",
+        care: ["Never leave roots in standing water.", "Protect from temperatures below 10°C.", "Divide overcrowded roots when repotting."]
+      },
+      {
+        name: "Sunflower",
+        scientific: "Helianthus annuus",
+        category: "Flowering",
+        illustration: "flower",
+        summary: "A tall annual flower grown for its large blooms and edible seeds.",
+        light: "At least six hours of direct sun",
+        water: "Keep soil evenly moist while established",
+        soil: "Deep, fertile, well-drained soil",
+        climate: "Warm growing season",
+        care: ["Plant seeds directly after frost risk passes.", "Stake tall varieties in windy locations.", "Harvest seeds when the back of the head turns yellow-brown."]
+      },
+      {
+        name: "Tomato",
+        scientific: "Solanum lycopersicum",
+        category: "Vegetable",
+        illustration: "tomato",
+        summary: "A warm-season fruiting plant that produces its crop on long, branching stems.",
+        light: "Eight or more hours of direct sun",
+        water: "Deeply and consistently near the roots",
+        soil: "Rich, composted, well-drained soil",
+        climate: "Warm days and nights",
+        care: ["Stake or cage stems before heavy fruiting.", "Mulch to reduce soil splash.", "Remove diseased leaves and improve airflow."]
+      },
+      {
+        name: "Peace Lily",
+        scientific: "Spathiphyllum spp.",
+        category: "Indoor",
+        illustration: "flower",
+        summary: "A shade-tolerant indoor plant known for white flower-like spathes.",
+        light: "Low to medium indirect light",
+        water: "When the top 2 cm of soil feels dry",
+        soil: "Rich, well-draining indoor mix",
+        climate: "Warm and humid",
+        care: ["Avoid direct sun, which can scorch leaves.", "Wipe leaves gently to remove dust.", "Keep away from pets and children because the plant is toxic."]
+      },
+      {
+        name: "Spider Plant",
+        scientific: "Chlorophytum comosum",
+        category: "Indoor",
+        illustration: "spider",
+        summary: "A resilient houseplant that makes arching leaves and small plantlets on trailing runners.",
+        light: "Bright, indirect light",
+        water: "When the top 2-3 cm of soil is dry",
+        soil: "General-purpose potting mix with drainage",
+        climate: "Comfortable indoor temperatures",
+        care: ["Trim brown tips with clean scissors.", "Let plantlets root in soil to make new plants.", "Avoid leaving the pot in standing water."]
+      },
+      {
+        name: "Monstera",
+        scientific: "Monstera deliciosa",
+        category: "Indoor",
+        illustration: "monstera",
+        summary: "A tropical climbing plant whose mature leaves develop natural splits and holes.",
+        light: "Bright, indirect light",
+        water: "When the top few centimetres of soil are dry",
+        soil: "Airy mix with bark and good drainage",
+        climate: "Warm, humid conditions",
+        care: ["Give it a moss pole or sturdy support to climb.", "Wipe leaves to keep them dust-free.", "Keep away from pets; leaves are toxic if chewed."]
+      },
+      {
+        name: "Rose",
+        scientific: "Rosa spp.",
+        category: "Flowering",
+        illustration: "rose",
+        summary: "A flowering shrub grown in many forms, with fragrant blooms and thorny stems.",
+        light: "At least six hours of direct sun",
+        water: "Deeply at the soil line when the top layer dries",
+        soil: "Fertile, well-drained soil",
+        climate: "Varies by rose type; many prefer temperate weather",
+        care: ["Leave space around plants for airflow.", "Prune with clean tools to shape and remove dead wood.", "Wear gloves when handling thorny stems."]
+      },
+      {
+        name: "Marigold",
+        scientific: "Tagetes spp.",
+        category: "Flowering",
+        illustration: "flower",
+        summary: "A sunny garden annual with bright blooms that can flower for a long season.",
+        light: "Full sun",
+        water: "When the surface of the soil begins to dry",
+        soil: "Moderately fertile, well-drained soil",
+        climate: "Warm weather; protect from frost",
+        care: ["Remove faded flowers to encourage more blooms.", "Avoid waterlogged soil.", "Plant after frost danger has passed."]
+      },
+      {
+        name: "Mint",
+        scientific: "Mentha spp.",
+        category: "Herb",
+        illustration: "herb",
+        summary: "A fragrant culinary herb that spreads quickly through underground runners.",
+        light: "Sun to partial shade",
+        water: "Keep soil lightly and evenly moist",
+        soil: "Moist, fertile soil",
+        climate: "Adaptable; protect pots from extreme heat",
+        care: ["Grow in a pot to contain spreading roots.", "Harvest stem tips often for fresh growth.", "Avoid letting the root ball dry out completely."]
+      },
+      {
+        name: "Basil",
+        scientific: "Ocimum basilicum",
+        category: "Herb",
+        illustration: "herb",
+        summary: "A warm-season culinary herb grown for its aromatic leaves.",
+        light: "Six or more hours of sun",
+        water: "When the top layer of soil feels dry",
+        soil: "Rich, well-drained potting mix",
+        climate: "Warm; sensitive to frost",
+        care: ["Pinch flower buds to keep leaves growing.", "Harvest above a pair of leaves to encourage branching.", "Protect from cold nights."]
+      },
+      {
+        name: "Lavender",
+        scientific: "Lavandula spp.",
+        category: "Herb",
+        illustration: "lavender",
+        summary: "A fragrant Mediterranean shrub with narrow leaves and purple flower spikes.",
+        light: "Full sun",
+        water: "Sparingly after the plant is established",
+        soil: "Lean, gritty, very well-drained soil",
+        climate: "Prefers sunny, relatively dry conditions",
+        care: ["Choose a pot with drainage holes.", "Avoid rich, constantly damp soil.", "Prune lightly after flowering without cutting into old woody stems."]
+      },
+      {
+        name: "Oak Tree",
+        scientific: "Quercus spp.",
+        category: "Tree",
+        illustration: "tree",
+        summary: "A long-lived group of trees that produce acorns and provide habitat for wildlife.",
+        light: "Full sun to partial shade",
+        water: "Water young trees deeply during dry spells",
+        soil: "Well-drained soil; needs room for roots",
+        climate: "Depends on species and local conditions",
+        care: ["Choose a species suited to your region.", "Plant well away from buildings and underground utilities.", "Protect young trunks from animals and mowing damage."]
+      },
+      {
+        name: "Water Lily",
+        scientific: "Nymphaea spp.",
+        category: "Aquatic",
+        illustration: "water",
+        summary: "A pond plant with floating round leaves and blooms held at the water surface.",
+        light: "Several hours of direct sun",
+        water: "Grows in still water; keep the crown submerged at the correct depth",
+        soil: "Heavy aquatic planting soil in a pond basket",
+        climate: "Choose a hardy or tropical variety for your climate",
+        care: ["Use a container designed for ponds.", "Remove yellowing leaves and spent flowers.", "Check the variety's water-depth and wintering needs."]
+      },
+      {
+        name: "Boston Fern",
+        scientific: "Nephrolepis exaltata",
+        category: "Indoor",
+        illustration: "fern",
+        summary: "A leafy fern with arching fronds that naturally grows in warm, humid habitats.",
+        light: "Bright, indirect light",
+        water: "Keep soil lightly moist, not waterlogged",
+        soil: "Humus-rich, well-drained potting mix",
+        climate: "Warm and humid",
+        care: ["Increase humidity with a humidifier or pebble tray.", "Keep away from hot, dry air vents.", "Trim old fronds to make room for fresh growth."]
+      },
+      {
+        name: "Orchid",
+        scientific: "Phalaenopsis spp.",
+        category: "Flowering",
+        illustration: "orchid",
+        summary: "A popular tropical orchid with long-lasting flowers and roots adapted to airy conditions.",
+        light: "Bright, indirect light",
+        water: "When the potting bark is nearly dry",
+        soil: "Chunky orchid bark, not ordinary dense soil",
+        climate: "Warm indoor temperatures with airflow",
+        care: ["Use a pot with drainage and airflow around roots.", "Water the potting medium, keeping the crown dry.", "Cut away dead roots with clean tools when repotting."]
+      }
+    ];
+
+    const quizQuestions = {
+      easy: [
+        { question: "Which plant is a desert succulent with gel-filled leaves?", options: ["Aloe Vera", "Sunflower", "Tomato", "Peace Lily"], answer: 0 },
+        { question: "What should be checked before watering most houseplants?", options: ["The weather forecast", "The top layer of soil", "Leaf size", "Pot color"], answer: 1 },
+        { question: "What does cactus spines mainly help protect?", options: ["Roots from rain", "Stored water and stems", "Flowers from soil", "Seeds from sunlight"], answer: 1 },
+        { question: "Which plant is known for its white flower-like spathes?", options: ["Peace Lily", "Tulsi", "Snake Plant", "Cactus"], answer: 0 },
+        { question: "How much sun do many flowering plants such as sunflowers need?", options: ["No sun", "At least six hours", "Five minutes", "Moonlight only"], answer: 1 },
+        { question: "Which plant forms small baby plants on long runners?", options: ["Spider Plant", "Oak Tree", "Water Lily", "Rose"], answer: 0 },
+        { question: "Which plant is best grown in a pond basket in still water?", options: ["Water Lily", "Mint", "Snake Plant", "Lavender"], answer: 0 }
+      ],
+      medium: [
+        { question: "Why can Aloe Vera wait longer between waterings?", options: ["It lives underwater", "It stores water in its leaves", "It produces no roots", "It absorbs water through flowers"], answer: 1 },
+        { question: "What type of soil is best for a desert cactus?", options: ["Wet clay", "Gritty and fast-draining", "Pure mulch", "Dense garden soil"], answer: 1 },
+        { question: "Which practice encourages a bushier Tulsi plant?", options: ["Pinching young stems", "Covering the leaves", "Removing drainage", "Using cold water daily"], answer: 0 },
+        { question: "What is a warning sign of overwatering?", options: ["Yellow, soft or drooping leaves", "Rapid healthy growth", "Dry, crumbly soil", "Strong roots"], answer: 0 },
+        { question: "Why should Peace Lily be kept away from pets?", options: ["It eats insects", "It is toxic", "It needs cold temperatures", "It attracts bees"], answer: 1 },
+        { question: "Why is it useful to grow mint in a pot?", options: ["Its runners can spread quickly", "It must live underwater", "It needs no light", "It cannot grow roots"], answer: 0 },
+        { question: "What potting medium is commonly used for Phalaenopsis orchids?", options: ["Chunky orchid bark", "Garden clay", "Pond mud", "Dry sand only"], answer: 0 }
+      ],
+      hard: [
+        { question: "What adaptation helps cacti reduce water loss?", options: ["Broad thin leaves", "Green water-storing stems and spines", "Floating roots", "Shallow fruit"], answer: 1 },
+        { question: "A Money Plant stem has an aerial root. What can this structure help it do?", options: ["Absorb humidity and climb", "Produce seeds underwater", "Create cactus spines", "Stop photosynthesis"], answer: 0 },
+        { question: "Which condition most directly supports healthy tomato fruiting?", options: ["Constant shade", "Strong sun, consistent watering and support", "Soggy soil", "No airflow"], answer: 1 },
+        { question: "Why should a Snake Plant not sit in a constantly wet pot?", options: ["Its roots can rot", "Its leaves need dry air", "It cannot photosynthesize", "It loses its flowers"], answer: 0 },
+        { question: "A Sunflower back of head has turned yellow-brown. What does this usually indicate?", options: ["It needs more nitrogen", "Seeds may be mature", "It has too much light", "The roots are underwater"], answer: 1 },
+        { question: "Which feature helps Monstera climb in its tropical habitat?", options: ["Aerial roots", "Floating bulbs", "Thick spines", "Underground fruit"], answer: 0 },
+        { question: "What is an important site consideration before planting an oak?", options: ["Allow space for a large canopy and roots", "Place it inside a small pot forever", "Keep it in standing water", "Choose the darkest corner"], answer: 0 }
+      ]
+    };
+
+    let quiz = null;
+
+    function switchTab(tab) {
+      const learning = tab === "learn";
+      document.getElementById("learn-section").classList.toggle("hidden", !learning);
+      document.getElementById("quiz-section").classList.toggle("hidden", learning);
+      document.getElementById("learn-tab").classList.toggle("active", learning);
+      document.getElementById("quiz-tab").classList.toggle("active", !learning);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderPlantDiagram(plant) {
+      const drawings = {
+        herb: '<path d="M150 123V46" stroke="#276749" stroke-width="5"/><path d="M149 99C110 99 108 69 132 70c12 1 17 13 17 29Zm2-21c38-1 40-30 17-30-13 1-17 13-17 30Zm-2-2c-30-2-34-25-15-26 10 0 15 10 15 26Z" fill="#55a86a"/>',
+        aloe: '<path d="M150 123C125 91 112 56 116 33c19 20 31 48 34 90Zm0 0c-7-42-5-81 4-103 10 27 10 68-4 103Zm0 0c12-37 33-68 51-83-2 34-23 67-51 83Zm0 0c-27-25-43-56-45-79 22 17 38 46 45 79Z" fill="#55a86a" stroke="#276749" stroke-width="2"/>',
+        vine: '<path d="M147 126c8-26-13-40-1-60 12-19 26-15 19-40" fill="none" stroke="#276749" stroke-width="5"/><path d="M146 99c-31 2-34-21-18-23 12-1 18 10 18 23Zm3-23c29 0 35-22 18-25-12-2-18 10-18 25Zm-3-18c-25-3-28-22-12-22 10 1 13 9 12 22Z" fill="#55a86a"/>',
+        cactus: '<path d="M134 123V59c0-22 31-22 31 0v64m-31-42h-15V63c0-14 17-14 17 0m28 22h15V68c0-14-17-14-17 0" fill="#55a86a" stroke="#276749" stroke-width="5" stroke-linecap="round"/><path d="M141 77h4m-4 20h4m14-29h4m-4 22h4" stroke="#f7faf6" stroke-width="3"/>',
+        snake: '<path d="M125 124c-2-27-18-57-7-93 16 24 24 53 24 93Zm20 0c-3-37 6-72 27-98 5 35-1 70-18 98Zm18 0c5-25 16-48 38-65-1 29-14 51-33 65Z" fill="#4a9b5b" stroke="#276749" stroke-width="3"/><path d="m125 56 12 8m-11 13 14 8m18-27-10 10m8 10-12 11" stroke="#e9d47a" stroke-width="4"/>',
+        flower: '<path d="M150 125V72m0 30c-26 3-32-14-14-18l14 7m0 0c20-17 33-5 17 8l-17-3" fill="none" stroke="#388c63" stroke-width="5"/><circle cx="150" cy="48" r="13" fill="#e9a23b"/><g fill="#f3bd55"><ellipse cx="150" cy="29" rx="8" ry="15"/><ellipse cx="150" cy="67" rx="8" ry="15"/><ellipse cx="131" cy="48" rx="15" ry="8"/><ellipse cx="169" cy="48" rx="15" ry="8"/><ellipse cx="137" cy="35" rx="8" ry="14" transform="rotate(-45 137 35)"/><ellipse cx="163" cy="61" rx="8" ry="14" transform="rotate(-45 163 61)"/><ellipse cx="163" cy="35" rx="8" ry="14" transform="rotate(45 163 35)"/><ellipse cx="137" cy="61" rx="8" ry="14" transform="rotate(45 137 61)"/></g>',
+        tomato: '<path d="M150 124V45m0 20c-25 0-28-20-12-21 8 0 12 8 12 21Zm2-12c18-23 36-9 22 3-7 6-15 5-22-3Z" stroke="#388c63" stroke-width="5" fill="#55a86a"/><circle cx="139" cy="83" r="17" fill="#e66b50"/><circle cx="170" cy="101" r="17" fill="#df5947"/><path d="m139 65 4 8 8 1-6 6 2 8-8-4-7 4 2-8-6-6 8-1Z" fill="#388c63"/>',
+        spider: '<path d="M150 124c-2-36-16-58-42-75m42 75c1-43 13-68 39-83m-39 83c-10-28-35-41-55-39m55 39c12-26 34-33 57-25" fill="none" stroke="#388c63" stroke-width="5"/><path d="M103 54c-13-12-27-2-17 8 8 8 18 5 17-8Zm86-15c12-14 28-5 19 6-7 9-18 7-19-6Zm-94 47c-14-9-26 2-15 10 9 6 18 2 15-10Zm102 4c15-9 26 3 14 11-9 6-18 1-14-11Z" fill="#70b779"/><path d="M125 124h50l-5 18h-40Z" fill="#b9774d"/>',
+        monstera: '<path d="M149 126c-1-30-2-52 0-77" stroke="#388c63" stroke-width="5"/><path d="M149 91c-29-24-46-17-47 4 1 22 24 31 47 15 23 16 46 7 47-15-2-21-18-28-47-4Zm0-29c-23-20-37-15-37 1 0 16 18 23 37 11 19 12 37 5 37-11 0-16-14-21-37-1Z" fill="#55a86a" stroke="#276749" stroke-width="3"/><path d="M138 85h10m3 0h10m-21 13h8m7 0h9" stroke="#edf6ef" stroke-width="5"/>',
+        rose: '<path d="M150 126V67m0 38c-26 0-32-15-13-19l13 7m0-2c22-17 34-6 17 8l-17-4" fill="none" stroke="#388c63" stroke-width="5"/><path d="M149 43c-20-18 7-31 12-13 17-18 35 5 14 13 20 14-1 33-14 15-14 18-35-1-14-15Z" fill="#d95f72" stroke="#b54861" stroke-width="2"/><circle cx="150" cy="45" r="7" fill="#f6c55b"/>',
+        lavender: '<path d="M150 126V47m-10 79 4-67m17 67-4-70" stroke="#388c63" stroke-width="4"/><g fill="#9277b8"><ellipse cx="150" cy="42" rx="5" ry="9"/><ellipse cx="143" cy="53" rx="5" ry="8"/><ellipse cx="157" cy="56" rx="5" ry="8"/><ellipse cx="144" cy="68" rx="5" ry="8"/><ellipse cx="156" cy="72" rx="5" ry="8"/><ellipse cx="140" cy="65" rx="5" ry="8"/><ellipse cx="165" cy="67" rx="5" ry="8"/><ellipse cx="144" cy="82" rx="5" ry="8"/><ellipse cx="157" cy="84" rx="5" ry="8"/></g>',
+        tree: '<path d="M150 126V69m0-2-23-20m23 20 24-23" stroke="#825b38" stroke-width="9" stroke-linecap="round"/><circle cx="150" cy="47" r="34" fill="#6bad69"/><circle cx="126" cy="65" r="24" fill="#79b96f"/><circle cx="176" cy="65" r="25" fill="#5fa363"/><path d="M111 128h78" stroke="#825b38" stroke-width="5" stroke-linecap="round"/>',
+        water: '<path d="M150 109c-27-29-49-25-50-8 22 2 38 7 50 8Zm0 0c10-35 33-48 44-34-15 18-29 28-44 34Z" fill="#65ad74" stroke="#388c63" stroke-width="2"/><path d="M150 110c-3-18-2-29 0-37" stroke="#388c63" stroke-width="4"/><circle cx="150" cy="52" r="8" fill="#f2bc57"/><g fill="#e999a7"><ellipse cx="150" cy="37" rx="6" ry="14"/><ellipse cx="150" cy="67" rx="6" ry="14"/><ellipse cx="135" cy="52" rx="14" ry="6"/><ellipse cx="165" cy="52" rx="14" ry="6"/></g><path d="M85 126c18-7 31 7 48 0s32 7 49 0 30 5 44 0" fill="none" stroke="#7ab8c2" stroke-width="4"/>',
+        fern: '<path d="M150 126c4-37 3-71 0-93" stroke="#388c63" stroke-width="5"/><g fill="#65ad74" stroke="#388c63" stroke-width="2"><path d="M150 108c-27 4-40-7-39-17 14-2 28 3 39 17Zm0-13c26 2 38-9 36-18-14-1-27 5-36 18Zm0-15c-24 0-34-11-31-19 13 0 24 7 31 19Zm0-16c22-2 32-13 28-20-12 1-22 8-28 20Zm0-16c-17-3-24-13-19-19 10 2 16 9 19 19Z"/></g>',
+        orchid: '<path d="M150 126V68m0 12c-16-17-25-8-14 1m14 7c17-17 26-8 14 1" stroke="#388c63" stroke-width="4" fill="none"/><path d="M150 57c-21-20-4-32 6-17 12-20 29-4 12 9 21 3 14 24-5 17-9 20-30 10-17-9Z" fill="#b68acb" stroke="#8c68a5" stroke-width="2"/><circle cx="151" cy="57" r="6" fill="#f1c95b"/>'
+      };
+      return `<figure class="plant-diagram" role="img" aria-label="Illustration of ${plant.name}">
+        <svg viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M95 126h110" stroke="#b89b72" stroke-width="3" stroke-linecap="round"/>
+          ${drawings[plant.illustration] || drawings.herb}
+          <text x="150" y="145" text-anchor="middle" fill="#647168" font-size="10" font-family="Arial, sans-serif">${plant.name} illustration</text>
+        </svg>
+        <figcaption>${plant.name} illustration</figcaption>
+      </figure>`;
+    }
+
+    function renderPlants() {
+      const search = document.getElementById("search").value.trim().toLowerCase();
+      const category = document.getElementById("category").value;
+      const matches = plants.filter((plant) => {
+        const searchable = [plant.name, plant.scientific, plant.category, plant.summary, plant.light, plant.water, plant.soil, plant.climate, ...plant.care].join(" ").toLowerCase();
+        return (category === "all" || plant.category === category) && searchable.includes(search);
+      });
+
+      document.getElementById("result-count").textContent =
+        `${matches.length} ${matches.length === 1 ? "plant" : "plants"} found`;
+
+      document.getElementById("plant-grid").innerHTML = matches.length
+        ? matches.map((plant) => `
+          <article class="plant-card">
+            <div class="plant-title">
+              <h2>${plant.name}</h2>
+              <span class="badge">${plant.category}</span>
+            </div>
+            <p class="scientific">${plant.scientific}</p>
+            <p class="summary">${plant.summary}</p>
+            ${renderPlantDiagram(plant)}
+            <div class="facts">
+              <div class="fact"><strong>Light</strong>${plant.light}</div>
+              <div class="fact"><strong>Water</strong>${plant.water}</div>
+              <div class="fact"><strong>Soil</strong>${plant.soil}</div>
+              <div class="fact"><strong>Climate</strong>${plant.climate}</div>
+            </div>
+            <ul class="care-list">${plant.care.map((tip) => `<li>${tip}</li>`).join("")}</ul>
+          </article>
+        `).join("")
+        : '<div class="empty"><strong>No plants found.</strong><br>Try another search or category.</div>';
+    }
+
+    function startQuiz(difficulty, button) {
+      document.querySelectorAll(".difficulty button").forEach((item) => item.classList.remove("selected"));
+      button.classList.add("selected");
+      quiz = { difficulty, index: 0, score: 0, questions: [...quizQuestions[difficulty]] };
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      if (quiz.index >= quiz.questions.length) {
+        document.getElementById("quiz-area").innerHTML = `
+          <div class="quiz-status"><span>${quiz.difficulty[0].toUpperCase() + quiz.difficulty.slice(1)} quiz</span><span>Complete</span></div>
+          <h3 class="question">You scored ${quiz.score} out of ${quiz.questions.length}</h3>
+          <p>${quiz.score === quiz.questions.length ? "Excellent work - plant expert!" : quiz.score >= 3 ? "Good knowledge - keep growing!" : "Good start - review the Plant Guide and try again."}</p>
+          <button class="next-btn" type="button" onclick="startQuiz('${quiz.difficulty}', document.querySelector('.difficulty button.selected'))">Try Again</button>
+        `;
+        return;
+      }
+
+      const item = quiz.questions[quiz.index];
+      document.getElementById("quiz-area").innerHTML = `
+        <div class="quiz-status"><span>Question ${quiz.index + 1} of ${quiz.questions.length}</span><span>Score: ${quiz.score}</span></div>
+        <h3 class="question">${item.question}</h3>
+        <div class="options">
+          ${item.options.map((option, index) => `
+            <button class="option" type="button" onclick="answerQuestion(${index})">${option}</button>
+          `).join("")}
+        </div>
+        <p id="feedback" class="feedback"></p>
+      `;
+    }
+
+    function answerQuestion(selected) {
+      const item = quiz.questions[quiz.index];
+      const buttons = [...document.querySelectorAll(".option")];
+      buttons.forEach((button, index) => {
+        button.disabled = true;
+        if (index === item.answer) button.classList.add("correct");
+        if (index === selected && selected !== item.answer) button.classList.add("wrong");
+      });
+
+      if (selected === item.answer) {
+        quiz.score += 1;
+        document.getElementById("feedback").textContent = "Correct!";
+      } else {
+        document.getElementById("feedback").textContent = `Correct answer: ${item.options[item.answer]}`;
+      }
+
+      document.getElementById("quiz-area").insertAdjacentHTML("beforeend",
+        '<button class="next-btn" type="button" onclick="nextQuestion()">Next Question</button>');
+    }
+
+    function nextQuestion() {
+      quiz.index += 1;
+      renderQuestion();
+    }
+
+    document.getElementById("search").addEventListener("input", renderPlants);
+    document.getElementById("category").addEventListener("change", renderPlants);
+    renderPlants();
+    startQuiz("easy", document.querySelector(".difficulty button"));
+  </script>
+</body>
+</html>
