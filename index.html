@@ -37,45 +37,123 @@
     button { cursor: pointer; }
 
     .hero {
-      background:
-        radial-gradient(circle at 85% 20%, rgba(255,255,255,.12) 0 4px, transparent 5px),
-        linear-gradient(135deg, var(--green-950), var(--green-700));
-      background-size: 26px 26px, auto;
+      min-height: 390px;
       color: var(--white);
-      text-align: center;
-      padding: 42px 20px 54px;
+      background:
+        radial-gradient(circle at 82% 30%, rgba(255,255,255,.12) 0 90px, transparent 91px),
+        radial-gradient(circle at 92% 70%, rgba(233,162,59,.18) 0 60px, transparent 61px),
+        linear-gradient(135deg, #0d3021 0%, #17452f 58%, #276749 100%);
+      overflow: hidden;
     }
 
-    .hero h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 4.2rem); line-height: 1; }
-    .hero p { margin: 14px 0 0; color: #dcecdf; font-size: 1.05rem; }
+    .hero-inner {
+      width: min(1120px, calc(100% - 40px));
+      min-height: 390px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      width: min(1120px, calc(100% - 40px));
+      transform: translateX(-50%);
+      z-index: 3;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      font-size: 1.1rem;
+    }
 
     nav {
-      width: min(920px, calc(100% - 32px));
-      height: 58px;
-      margin: -29px auto 24px;
-      padding: 7px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      background: var(--white);
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-      position: relative;
-      z-index: 2;
+      display: flex;
+      gap: 6px;
+      padding: 5px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      background: rgba(12,48,33,.55);
+      backdrop-filter: blur(8px);
     }
 
     nav button {
       border: 0;
-      border-radius: 11px;
+      border-radius: 999px;
       background: transparent;
-      color: var(--green-800);
+      color: #dcecdf;
+      padding: 8px 16px;
       font-weight: 800;
     }
 
-    nav button.active { background: var(--green-700); color: var(--white); }
+    nav button.active { background: var(--white); color: var(--green-800); }
 
-    main { width: min(920px, calc(100% - 32px)); margin: 0 auto 48px; }
+    .hero-copy { padding-top: 46px; }
+    .eyebrow { color: #bfe1c8; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .hero h1 { max-width: 700px; margin: 10px 0 16px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.2rem, 7vw, 5.8rem); line-height: .92; letter-spacing: -.055em; }
+    .hero-lede { max-width: 620px; margin: 0 0 24px; color: #dcecdf; font-size: 1.12rem; }
+
+    .hero-actions { display: flex; gap: 10px; }
+    .hero-actions button {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 900;
+    }
+    .hero-primary { background: var(--orange); color: #263328; }
+    .hero-secondary { background: rgba(255,255,255,.12); color: var(--white); border: 1px solid rgba(255,255,255,.24) !important; }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .hero-stat {
+      min-height: 132px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 22px;
+      padding: 20px;
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(10px);
+    }
+    .hero-stat strong { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 2.6rem; line-height: 1; }
+    .hero-stat span { display: block; margin-top: 8px; color: #dcecdf; }
+
+    main { width: min(1120px, calc(100% - 40px)); margin: 38px auto 56px; }
     .hidden { display: none !important; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+    .section-heading h2 { margin: 4px 0 0; color: var(--green-950); font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1; }
+    .section-kicker { color: var(--green-700); font-size: .78rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
 
     .toolbar {
       display: flex;
@@ -278,6 +356,12 @@
     }
 
     @media (max-width: 700px) {
+      .hero-inner { grid-template-columns: 1fr; align-content: center; gap: 20px; }
+      .hero-stats { display: none; }
+      .brand-row { top: 12px; }
+      nav button { padding: 7px 10px; }
+      .brand span:last-child { display: none; }
+      .section-heading { align-items: start; flex-direction: column; }
       .plant-grid { grid-template-columns: 1fr; }
       .toolbar { flex-direction: column; }
       .filter { min-height: 46px; }
@@ -294,18 +378,39 @@
 </head>
 <body>
   <header class="hero">
-    <h1>Plant Fax</h1>
-    <p>Learn plant care, identify adaptations, and test your knowledge.</p>
+    <div class="brand-row">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">P</span><span>Plant Fax</span></div>
+      <nav aria-label="Main navigation">
+        <button id="learn-tab" class="active" type="button" onclick="switchTab('learn')">Discover</button>
+        <button id="quiz-tab" type="button" onclick="switchTab('quiz')">Plant Quiz</button>
+      </nav>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow">The Plant Knowledge Library</div>
+        <h1>Grow your<br>plant wisdom.</h1>
+        <p class="hero-lede">Explore practical care, plant adaptations and growing guides for 19 popular plants.</p>
+        <div class="hero-actions">
+          <button class="hero-primary" type="button" onclick="switchTab('learn'); document.getElementById('search').focus()">Explore plants</button>
+          <button class="hero-secondary" type="button" onclick="switchTab('quiz')">Take the quiz</button>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="Library highlights">
+        <div class="hero-stat"><strong>19</strong><span>plant profiles</span></div>
+        <div class="hero-stat"><strong>7</strong><span>quiz topics</span></div>
+      </div>
+    </div>
   </header>
-
-  <nav aria-label="Main navigation">
-    <button id="learn-tab" class="active" type="button" onclick="switchTab('learn')">Plant Guide</button>
-    <button id="quiz-tab" type="button" onclick="switchTab('quiz')">Plant Quiz</button>
-  </nav>
 
   <main>
     <section id="learn-section" aria-labelledby="learn-heading">
-      <h2 id="learn-heading" hidden>Plant Guide</h2>
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Plant library</span>
+          <h2 id="learn-heading">Find your next plant</h2>
+        </div>
+        <p id="result-count" class="result-count"></p>
+      </div>
       <div class="toolbar">
         <input id="search" class="search" type="search" placeholder="Search plants, facts, or care needs..." aria-label="Search plants">
         <select id="category" class="filter" aria-label="Filter by category">
@@ -320,7 +425,6 @@
           <option value="Aquatic">Aquatic</option>
         </select>
       </div>
-      <p id="result-count" class="result-count"></p>
       <div id="plant-grid" class="plant-grid"></div>
     </section>
 
